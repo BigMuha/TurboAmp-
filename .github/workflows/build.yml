@@ -12,7 +12,14 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Extract project archive
-        run: unzip -o TurboAmp.zip -d .
+        run: unzip -o TurboAmp.zip -d extracted
+
+      - name: Locate and flatten project root
+        run: |
+          PROJECT_DIR=$(find extracted -name "settings.gradle.kts" -o -name "settings.gradle" | head -n 1 | xargs dirname)
+          echo "Found project at: $PROJECT_DIR"
+          cp -r "$PROJECT_DIR"/. .
+          ls -la
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
